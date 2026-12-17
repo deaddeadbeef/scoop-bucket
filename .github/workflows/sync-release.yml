@@ -44,15 +44,18 @@ jobs:
             }
           }
 
-          scoop bucket add local-check "$PWD"
+          scoop install "$PWD\bucket\oxidenes.json"
+          $installCode = if ($null -eq $LASTEXITCODE) { 0 } else { $LASTEXITCODE }
+          if ($installCode -ne 0) { throw "scoop install failed with $installCode" }
           try {
-            scoop install local-check/oxidenes
             $out = & oxidenes --version
             $code = if ($null -eq $LASTEXITCODE) { 0 } else { $LASTEXITCODE }
             if ($code -ne 0) { throw "oxidenes --version failed with $code" }
             if ($out -notmatch [regex]::Escape($version)) { throw "Expected version $version in: $out" }
 
+            $programsDir = [Environment]::GetFolderPath('Programs')
             $lnkCandidates = @(
+              (Join-Path $programsDir "Scoop Apps\OxideNES.lnk"),
               (Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Scoop Apps\OxideNES.lnk"),
               (Join-Path $env:ProgramData "Microsoft\Windows\Start Menu\Programs\Scoop Apps\OxideNES.lnk")
             )
@@ -63,7 +66,6 @@ jobs:
             Write-Host "Verified Scoop Start Menu shortcut: $foundLnk"
           } finally {
             scoop uninstall oxidenes
-            scoop bucket rm local-check
           }
 
           if ($status) {
