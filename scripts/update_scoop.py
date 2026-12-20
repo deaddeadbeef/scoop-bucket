@@ -81,7 +81,10 @@ def render_manifest(version: str, asset_name: str, sha256: str, is_zip: bool) ->
         "version": version,
         "description": "Cycle-accurate NES-compatible emulator with 1990s CRT simulation",
         "homepage": f"https://github.com/{REPO}",
-        "license": "MIT",
+        "license": {
+            "identifier": "MITNC-1.0",
+            "url": f"https://github.com/{REPO}/blob/main/LICENSE",
+        },
         "architecture": {
             "64bit": {
                 "url": url,
