@@ -1,12 +1,12 @@
 {
-  "version": "0.3.72",
+  "version": "0.3.73",
   "description": "Cycle-accurate NES-compatible emulator with 1990s CRT simulation",
   "homepage": "https://github.com/deaddeadbeef/OxideNES",
   "license": "GPL-3.0-or-later",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/deaddeadbeef/OxideNES/releases/download/v0.3.72/OxideNES-windows-x64.zip",
-      "hash": "503cb59e277fabb86af20ee930f2d4f3d3b7fcc114d4c7b588c8973238a83fab"
+      "url": "https://github.com/deaddeadbeef/OxideNES/releases/download/v0.3.73/OxideNES-windows-x64.zip",
+      "hash": "becbc3fb6a3f0a8103f01ef5e9b7828844dc58e2008dda59aeea58906abb072c"
     }
   },
   "bin": "oxidenes.exe",
